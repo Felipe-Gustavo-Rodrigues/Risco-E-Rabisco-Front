@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risco e Rabisco — Organização pessoal com clareza</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+    <!-- Cabeçalho principal com logotipo e ações -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+            <a href="index.html" class="marca" aria-label="Página inicial do Risco e Rabisco">
+                <span class="marca-simbolo" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                        <path d="M8 12.5l2.5 2.5L16.5 9"></path>
+                    </svg>
+                </span>
+                <span class="marca-nome">Risco e Rabisco</span>
+            </a>
+
+            <nav class="navegacao-topo" aria-label="Navegação principal">
+                <a href="#produto" class="nav-link">O sistema</a>
+                <a href="#vantagens" class="nav-link">Vantagens</a>
+                <a href="#rodape" class="nav-link">Contato</a>
+            </nav>
+
+            <div class="cabecalho-acoes">
+                <a href="auth.html?modo=login" class="btn btn-secundario btn-pequeno">Login</a>
+                <a href="auth.html?modo=cadastro" class="btn btn-primario btn-pequeno">Começar</a>
+            </div>
+
+            <button type="button" class="btn-icone btn-menu-mobile" id="btn-menu-mobile" aria-label="Abrir menu"
+                aria-expanded="false">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu compacto para celulares -->
+        <div class="menu-mobile oculto" id="menu-mobile">
+            <a href="#produto" class="menu-mobile-link">O sistema</a>
+            <a href="#vantagens" class="menu-mobile-link">Vantagens</a>
+            <a href="#rodape" class="menu-mobile-link">Contato</a>
+            <div class="menu-mobile-acoes">
+                <a href="auth.html?modo=login" class="btn btn-secundario btn-largo">Login</a>
+                <a href="auth.html?modo=cadastro" class="btn btn-primario btn-largo">Começar</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Painel principal (Hero) -->
+        <section class="hero">
+            <div class="container hero-grade">
+                <div class="hero-texto revelar">
+                    <div class="selo-minimalista">
+                        <span class="selo-ponto" aria-hidden="true"></span>
+                        <span>Produtividade pessoal sem distrações</span>
+                    </div>
+
+                    <h1 class="hero-titulo">
+                        Tire suas tarefas da cabeça. Organize o seu dia no papel digital.
+                    </h1>
+
+                    <p class="hero-descricao">
+                        O <strong>Risco e Rabisco</strong> ajuda você a registrar pendências, separar demandas por
+                        categorias e acompanhar o que realmente importa, em uma interface limpa e focada.
+                    </p>
+
+                    <div class="hero-botoes">
+                        <a href="auth.html?modo=cadastro" class="btn btn-primario btn-hero">
+                            <span>Começar agora</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="auth.html?modo=login" class="btn btn-secundario btn-hero">Já tenho conta (Login)</a>
+                    </div>
+
+                    <p class="hero-nota">
+                        Interface minimalista monocromática pensada para manter sua atenção no essencial.
+                    </p>
+                </div>
+
+                <!-- Demonstração visual animada de lista de tarefas -->
+                <div class="hero-demo revelar" aria-label="Demonstração animada da lista de tarefas">
+                    <div class="demo-janela">
+                        <div class="demo-barra-topo">
+                            <div class="demo-bolinhas" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span class="demo-titulo-janela">Todas as tarefas</span>
+                            <span class="demo-contador" id="demo-contador">1 de 3 concluídas</span>
+                        </div>
+
+                        <!-- Barra simulada de criação de tarefa -->
+                        <div class="demo-criacao">
+                            <div class="demo-input-simulado">
+                                <span class="demo-digitando" id="demo-digitando"></span>
+                                <span class="demo-cursor" aria-hidden="true"></span>
+                            </div>
+                            <span class="demo-categoria-preview" id="demo-categoria-preview">trabalho</span>
+                        </div>
+
+                        <!-- Filtros visuais simulados -->
+                        <div class="demo-filtros" aria-hidden="true">
+                            <span class="demo-filtro ativo" data-demo-filtro="todas">Todas</span>
+                            <span class="demo-filtro" data-demo-filtro="pendentes">Pendentes</span>
+                            <span class="demo-filtro" data-demo-filtro="concluidas">Concluídas</span>
+                        </div>
+
+                        <!-- Lista animada controlada pelo js/home.js -->
+                        <ul class="demo-lista" id="demo-lista"></ul>
+
+                        <!-- Rodapé da demonstração -->
+                        <div class="demo-rodape">
+                            <span class="demo-status-acao" id="demo-status-acao">Organizando prioridades do
+                                dia...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apresentação do produto ao rolar a página -->
+        <section class="secao secao-produto" id="produto">
+            <div class="container">
+                <div class="secao-cabecalho revelar">
+                    <span class="secao-etiqueta">Como funciona</span>
+                    <h2 class="secao-titulo">Tudo o que você precisa, sem excessos na tela</h2>
+                    <p class="secao-subtitulo">
+                        Projetado para quem quer registrar rápido, encontrar fácil e concluir com consistência — seja no
+                        computador, tablet ou celular.
+                    </p>
+                </div>
+
+                <div class="recursos-grade">
+                    <article class="recurso-card revelar">
+                        <div class="recurso-icone" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3>Lista compacta e objetiva</h3>
+                        <p>Visualize texto, categoria e data de criação em linhas limpas, com filtros rápidos para
+                            pendentes e concluídas.</p>
+                    </article>
+
+                    <article class="recurso-card revelar">
+                        <div class="recurso-icone" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3>Pastas por categoria</h3>
+                        <p>Suas categorias viram grupos organizados automaticamente. Quando não há mais tarefas em uma
+                            categoria, a pasta some sozinha.</p>
+                    </article>
+
+                    <article class="recurso-card revelar">
+                        <div class="recurso-icone" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                            </svg>
+                        </div>
+                        <h3>Edição direta na linha</h3>
+                        <p>Precisou ajustar o texto ou mudar a categoria? Edite na própria linha sem perder o ritmo ou
+                            abrir várias janelas.</p>
+                    </article>
+
+                    <article class="recurso-card revelar">
+                        <div class="recurso-icone" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </div>
+                        <h3>Pesquisa instantânea</h3>
+                        <p>Encontre qualquer anotação pelo texto da tarefa ou pela categoria em segundos, mantendo a
+                            rotina sempre sob controle.</p>
+                    </article>
+                </div>
+
+                <!-- Bloco ilustrativo sobre o projeto/empresa -->
+                <div class="sobre-faixa revelar">
+                    <div class="sobre-texto">
+                        <span class="secao-etiqueta">Filosofia do projeto</span>
+                        <h3>Inspirado na simplicidade de riscar um item no papel</h3>
+                        <p>
+                            O estúdio fictício <strong>Risco e Rabisco</strong> nasceu da ideia de que ferramentas de
+                            tarefas não devem competir pela sua atenção com cores vibrantes ou configurações complexas.
+                            Menos ruído visual significa mais clareza para agir.
+                        </p>
+                    </div>
+                    <div class="sobre-resumo">
+                        <div class="sobre-item">
+                            <span class="sobre-numero">01</span>
+                            <span class="sobre-legenda">Visual monocromático focado em leitura confortável</span>
+                        </div>
+                        <div class="sobre-item">
+                            <span class="sobre-numero">02</span>
+                            <span class="sobre-legenda">Fluxo direto entre captura, filtro e conclusão</span>
+                        </div>
+                        <div class="sobre-item">
+                            <span class="sobre-numero">03</span>
+                            <span class="sobre-legenda">Acesso protegido por conta pessoal e senha</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carrossel com 5 vantagens da organização de tarefas -->
+        <section class="secao secao-vantagens" id="vantagens">
+            <div class="container">
+                <div class="secao-cabecalho revelar">
+                    <span class="secao-etiqueta">Por que organizar?</span>
+                    <h2 class="secao-titulo">Cinco vantagens de manter suas tarefas em ordem</h2>
+                    <p class="secao-subtitulo">
+                        Navegue pelos cartões ou acompanhe a rotação automática.
+                    </p>
+                </div>
+
+                <div class="carrossel revelar" id="carrossel-vantagens" aria-roledescription="carrossel"
+                    aria-label="Cinco vantagens da organização de tarefas">
+                    <div class="carrossel-janela">
+                        <div class="carrossel-trilho" id="carrossel-trilho">
+                            <article class="carrossel-slide">
+                                <span class="slide-indice">01 / 05</span>
+                                <h3>Clareza logo no início do dia</h3>
+                                <p>Listar o que precisa ser feito evita a sensação de urgência constante e mostra
+                                    exatamente qual deve ser o primeiro passo.</p>
+                            </article>
+
+                            <article class="carrossel-slide">
+                                <span class="slide-indice">02 / 05</span>
+                                <h3>Menos desgaste de memória</h3>
+                                <p>Ao registrar cada demanda em um lugar confiável, você deixa de gastar energia
+                                    tentando lembrar de prazos e pequenos compromissos.</p>
+                            </article>
+
+                            <article class="carrossel-slide">
+                                <span class="slide-indice">03 / 05</span>
+                                <h3>Agrupamento por contexto</h3>
+                                <p>Separar tarefas por categorias permite resolver assuntos parecidos em sequência,
+                                    reduzindo interrupções e trocas de foco.</p>
+                            </article>
+
+                            <article class="carrossel-slide">
+                                <span class="slide-indice">04 / 05</span>
+                                <h3>Progresso visível e mensurável</h3>
+                                <p>Marcar tarefas concluídas gera um registro concreto do que foi entregue, ajudando a
+                                    ajustar o ritmo da sua semana.</p>
+                            </article>
+
+                            <article class="carrossel-slide">
+                                <span class="slide-indice">05 / 05</span>
+                                <h3>Constância sem complexidade</h3>
+                                <p>Sistemas simples de manter sobrevivem à correria diária. Quando anotar leva poucos
+                                    segundos, o hábito se sustenta naturalmente.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="carrossel-controles">
+                        <button type="button" class="btn-icone carrossel-seta" id="carrossel-anterior"
+                            aria-label="Vantagem anterior">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+
+                        <div class="carrossel-indicadores" id="carrossel-indicadores" role="tablist"
+                            aria-label="Escolher vantagem">
+                            <button type="button" class="indicador ativo" data-slide="0"
+                                aria-label="Ir para vantagem 1"></button>
+                            <button type="button" class="indicador" data-slide="1"
+                                aria-label="Ir para vantagem 2"></button>
+                            <button type="button" class="indicador" data-slide="2"
+                                aria-label="Ir para vantagem 3"></button>
+                            <button type="button" class="indicador" data-slide="3"
+                                aria-label="Ir para vantagem 4"></button>
+                            <button type="button" class="indicador" data-slide="4"
+                                aria-label="Ir para vantagem 5"></button>
+                        </div>
+
+                        <button type="button" class="btn-icone carrossel-seta" id="carrossel-proximo"
+                            aria-label="Próxima vantagem">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chamada final para cadastro/login -->
+        <section class="secao secao-cta">
+            <div class="container cta-caixa revelar">
+                <h2>Pronto para colocar suas tarefas no papel?</h2>
+                <p>Crie sua conta em poucos passos ou entre para continuar de onde parou.</p>
+                <div class="cta-acoes">
+                    <a href="auth.html?modo=cadastro" class="btn btn-primario">Criar conta grátis</a>
+                    <a href="auth.html?modo=login" class="btn btn-secundario">Acessar minha conta</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé com informações ilustrativas e navegação -->
+    <footer class="rodape" id="rodape">
+        <div class="container rodape-grade">
+            <div class="rodape-coluna">
+                <div class="marca marca-rodape">
+                    <span class="marca-simbolo" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                            <path d="M8 12.5l2.5 2.5L16.5 9"></path>
+                        </svg>
+                    </span>
+                    <span class="marca-nome">Risco e Rabisco</span>
+                </div>
+                <p class="rodape-texto">
+                    Sistema de organização pessoal desenvolvido para manter suas tarefas claras e acessíveis.
+                </p>
+                <p class="rodape-aviso">
+                    Risco e Rabisco Tecnologia Ltda. (dados institucionais fictícios para apresentação) — Av. Exemplo,
+                    420, São Paulo - SP.
+                </p>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="rodape-titulo">Navegação</h3>
+                <ul class="rodape-lista">
+                    <li><a href="#">Início</a></li>
+                    <li><a href="#produto">O sistema</a></li>
+                    <li><a href="#vantagens">Vantagens</a></li>
+                    <li><a href="auth.html?modo=login">Login</a></li>
+                    <li><a href="auth.html?modo=cadastro">Criar conta</a></li>
+                </ul>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="rodape-titulo">Contato ilustrativo</h3>
+                <ul class="rodape-lista">
+                    <li>E-mail: riscoerabiscoempresarial@gmail.com</li>
+                    <li>Telefone: (11) 4002-8922</li>
+                    <li>Atendimento: Seg. a Sex., 9h às 18h</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container rodape-base">
+            <span>© 2026 Risco e Rabisco. Todos os direitos reservados.</span>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/home.js"></script>
+</body>
+
+</html>

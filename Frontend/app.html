@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risco e Rabisco — Minhas Tarefas</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="app-layout" id="app-layout">
+        <!-- Fundo escuro usado apenas no celular quando o menu está aberto -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <!-- Menu lateral recolhível -->
+        <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+            <div class="sidebar-topo">
+                <a href="index.html" class="sidebar-marca" title="Risco e Rabisco">
+                    <span class="sidebar-marca-simbolo" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                            <path d="M8 12.5l2.5 2.5L16.5 9"></path>
+                        </svg>
+                    </span>
+                    <span class="sidebar-texto sidebar-marca-nome">Risco e Rabisco</span>
+                </a>
+
+                <button
+                    type="button"
+                    class="btn-icone btn-recolher-menu"
+                    id="btn-recolher-menu"
+                    aria-label="Minimizar menu lateral"
+                    aria-expanded="true"
+                    title="Minimizar ou expandir menu"
+                >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-navegacao" aria-label="Seções do sistema">
+                <!-- 1. Perfil -->
+                <div class="perfil-wrapper">
+                    <button
+                        type="button"
+                        class="nav-item nav-item-perfil"
+                        id="btn-menu-perfil"
+                        aria-expanded="false"
+                        aria-controls="perfil-popover"
+                        title="Perfil"
+                    >
+                        <span class="nav-icone avatar-padrao" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </span>
+                        <span class="sidebar-texto nav-perfil-info">
+                            <span class="nav-rotulo" id="sidebar-perfil-nome">Perfil</span>
+                            <span class="nav-subrotulo" id="sidebar-perfil-email"></span>
+                        </span>
+                    </button>
+
+                    <!-- Pequeno menu aberto ao clicar em Perfil -->
+                    <div class="perfil-popover oculto" id="perfil-popover" role="region" aria-label="Menu do perfil">
+                        <div class="perfil-popover-cabecalho">
+                            <span class="avatar-padrao avatar-grande" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            <div class="perfil-popover-dados">
+                                <strong id="perfil-nome-exibicao">Usuário</strong>
+                                <span id="perfil-email-exibicao">email@exemplo.com</span>
+                            </div>
+                        </div>
+
+                        <div class="perfil-popover-acoes" id="perfil-popover-acoes">
+                            <button type="button" class="btn btn-secundario btn-pequeno btn-largo" id="btn-abrir-editar-nome">
+                                Editar nome
+                            </button>
+                            <button type="button" class="btn btn-secundario btn-pequeno btn-largo" id="btn-sair-conta">
+                                Sair da conta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="sidebar-divisor">
+
+                <!-- 2. Todas as tarefas -->
+                <button type="button" class="nav-item ativo" data-secao="tarefas" title="Todas as tarefas">
+                    <span class="nav-icone" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 11 12 14 22 4"></polyline>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </span>
+                    <span class="sidebar-texto nav-rotulo">Todas as tarefas</span>
+                </button>
+
+                <!-- 3. Grupos -->
+                <button type="button" class="nav-item" data-secao="grupos" title="Grupos">
+                    <span class="nav-icone" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </span>
+                    <span class="sidebar-texto nav-rotulo">Grupos</span>
+                </button>
+
+                <!-- 4. Administração (exibido apenas para o usuário ID 1) -->
+                <button type="button" class="nav-item oculto" id="nav-item-admin" data-secao="admin" title="Administração">
+                    <span class="nav-icone" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </span>
+                    <span class="sidebar-texto nav-rotulo">Administração</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Área de conteúdo principal -->
+        <div class="app-conteudo-envoltura">
+            <!-- Barra superior exibida no celular para abrir o menu -->
+            <header class="topbar-mobile">
+                <button type="button" class="btn-icone" id="btn-abrir-menu-mobile" aria-label="Abrir menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                </button>
+                <span class="topbar-titulo" id="topbar-titulo-mobile">Todas as tarefas</span>
+            </header>
+
+            <main class="app-principal">
+                <!-- Seção: Todas as tarefas -->
+                <section class="app-secao" id="secao-tarefas" aria-labelledby="titulo-secao-tarefas">
+                    <div class="secao-topo">
+                        <div>
+                            <h1 class="secao-titulo-app" id="titulo-secao-tarefas">Todas as tarefas</h1>
+                            <p class="secao-subtitulo-app">Acompanhe, filtre e atualize suas demandas do dia.</p>
+                        </div>
+                        <div id="tarefas-acao-topo">
+                            <button type="button" class="btn btn-primario" id="btn-abrir-nova-tarefa">
+                                + Nova tarefa
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Barra de pesquisa e filtros -->
+                    <div class="tarefas-ferramentas">
+                        <div class="pesquisa-envoltura">
+                            <svg class="pesquisa-icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input
+                                type="search"
+                                id="tarefas-pesquisa"
+                                class="campo-controle pesquisa-input"
+                                placeholder="Pesquisar por tarefa ou categoria..."
+                                aria-label="Pesquisar por tarefa ou categoria"
+                            >
+                        </div>
+
+                        <div class="filtros-grupo" role="group" aria-label="Filtrar tarefas">
+                            <button type="button" class="filtro-btn ativo" data-filtro="todas">Todas</button>
+                            <button type="button" class="filtro-btn" data-filtro="pendentes">Pendentes</button>
+                            <button type="button" class="filtro-btn" data-filtro="concluidas">Concluídas</button>
+                        </div>
+                    </div>
+
+                    <div class="tarefas-resumo" id="tarefas-resumo"></div>
+
+                    <!-- Lista compacta de tarefas -->
+                    <div id="conteudo-tarefas">
+                        <div class="carregamento-inline oculto" id="tarefas-carregando">
+                            <span class="spinner spinner-pequeno" aria-hidden="true"></span>
+                            <span>Carregando suas tarefas...</span>
+                        </div>
+
+                        <div class="tarefas-caixa oculto" id="tarefas-caixa">
+                            <ul class="tarefas-lista" id="lista-tarefas"></ul>
+                        </div>
+
+                        <div class="painel-vazio oculto" id="tarefas-estado-vazio"></div>
+                    </div>
+                </section>
+
+                <!-- Seção: Grupos -->
+                <section class="app-secao oculto" id="secao-grupos" aria-labelledby="titulo-secao-grupos">
+                    <!-- Visão das pastas de categorias -->
+                    <div id="grupos-pastas-view">
+                        <div class="secao-topo">
+                            <div>
+                                <h1 class="secao-titulo-app" id="titulo-secao-grupos">Grupos</h1>
+                                <p class="secao-subtitulo-app">Suas tarefas organizadas em pastas por categoria.</p>
+                            </div>
+                        </div>
+
+                        <div class="grupos-grid" id="grupos-pastas-grid"></div>
+                        <div class="painel-vazio oculto" id="grupos-estado-vazio"></div>
+                    </div>
+
+                    <!-- Visão interna ao clicar em uma pasta -->
+                    <div id="grupos-detalhe-view" class="oculto">
+                        <div class="grupo-detalhe-topo">
+                            <button type="button" class="btn btn-secundario btn-pequeno" id="btn-voltar-grupos">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                                    <polyline points="12 19 5 12 12 5"></polyline>
+                                </svg>
+                                <span>Voltar para Grupos</span>
+                            </button>
+                        </div>
+
+                        <div class="secao-topo">
+                            <div class="grupo-detalhe-cabecalho">
+                                <span class="pasta-icone pasta-icone-detalhe" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h1 class="secao-titulo-app" id="grupo-detalhe-titulo">Categoria</h1>
+                                    <p class="secao-subtitulo-app" id="grupo-detalhe-resumo"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tarefas-caixa">
+                            <ul class="tarefas-lista" id="grupo-detalhe-lista"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção: Administração (somente ID 1) -->
+                <section class="app-secao oculto" id="secao-admin" aria-labelledby="titulo-secao-admin">
+                    <div class="secao-topo">
+                        <div>
+                            <h1 class="secao-titulo-app" id="titulo-secao-admin">Administração</h1>
+                            <p class="secao-subtitulo-app">Gerenciamento de usuários cadastrados no sistema.</p>
+                        </div>
+                        <button type="button" class="btn btn-secundario" id="btn-admin-atualizar">
+                            Atualizar lista
+                        </button>
+                    </div>
+
+                    <div class="tarefas-ferramentas">
+                        <div class="pesquisa-envoltura">
+                            <svg class="pesquisa-icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input
+                                type="search"
+                                id="admin-pesquisa"
+                                class="campo-controle pesquisa-input"
+                                placeholder="Pesquisar usuário por nome, e-mail ou ID..."
+                                aria-label="Pesquisar usuário"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="tarefas-resumo" id="admin-resumo"></div>
+
+                    <div id="conteudo-admin">
+                        <div class="carregamento-inline oculto" id="admin-carregando">
+                            <span class="spinner spinner-pequeno" aria-hidden="true"></span>
+                            <span>Carregando usuários...</span>
+                        </div>
+
+                        <div class="tarefas-caixa oculto" id="admin-lista-caixa">
+                            <ul class="tarefas-lista" id="lista-usuarios-admin"></ul>
+                        </div>
+
+                        <div class="painel-vazio oculto" id="admin-estado-vazio"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Janela modal: + Nova tarefa -->
+    <div class="modal-backdrop oculto" id="modal-nova-tarefa">
+        <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-nova-tarefa-titulo">
+            <div class="modal-cabecalho">
+                <h2 class="modal-titulo" id="modal-nova-tarefa-titulo">Nova tarefa</h2>
+                <button type="button" class="btn-icone" id="btn-fechar-nova-tarefa" aria-label="Fechar janela">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="form-nova-tarefa" novalidate>
+                <div class="campo-grupo">
+                    <label class="campo-label" for="nova-tarefa-texto">O que precisa ser feito?</label>
+                    <textarea
+                        id="nova-tarefa-texto"
+                        class="campo-controle campo-textarea"
+                        rows="3"
+                        maxlength="1000"
+                        placeholder="Descreva sua tarefa..."
+                        required
+                    ></textarea>
+                    <span class="campo-dica" id="nova-tarefa-contador">0 / 1000 caracteres</span>
+                    <span class="campo-erro oculto" id="erro-nova-tarefa-texto"></span>
+                </div>
+
+                <div class="campo-grupo">
+                    <label class="campo-label" for="nova-tarefa-categoria-select">Categoria</label>
+                    <select id="nova-tarefa-categoria-select" class="campo-controle"></select>
+                </div>
+
+                <div class="campo-grupo oculto" id="grupo-nova-categoria">
+                    <label class="campo-label" for="nova-tarefa-categoria-custom">Nome da nova categoria</label>
+                    <input
+                        type="text"
+                        id="nova-tarefa-categoria-custom"
+                        class="campo-controle"
+                        maxlength="50"
+                        placeholder="Ex: trabalho, estudos, casa"
+                    >
+                    <span class="campo-erro oculto" id="erro-nova-tarefa-categoria"></span>
+                </div>
+
+                <div class="modal-acoes">
+                    <button type="button" class="btn btn-secundario" id="btn-cancelar-nova-tarefa">Cancelar</button>
+                    <button type="submit" class="btn btn-primario" id="btn-salvar-nova-tarefa">Salvar tarefa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Janela modal: Editar nome do perfil -->
+    <div class="modal-backdrop oculto" id="modal-editar-nome">
+        <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-editar-nome-titulo">
+            <div class="modal-cabecalho">
+                <h2 class="modal-titulo" id="modal-editar-nome-titulo">Meu perfil</h2>
+                <button type="button" class="btn-icone" id="btn-fechar-editar-nome" aria-label="Fechar janela">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="form-editar-nome" novalidate>
+                <div class="campo-grupo">
+                    <label class="campo-label" for="perfil-input-nome">Nome</label>
+                    <input
+                        type="text"
+                        id="perfil-input-nome"
+                        class="campo-controle"
+                        maxlength="100"
+                        required
+                    >
+                    <span class="campo-dica" id="perfil-contador-nome">0 / 100 caracteres</span>
+                    <span class="campo-erro oculto" id="erro-perfil-nome"></span>
+                </div>
+
+                <div class="campo-grupo">
+                    <label class="campo-label" for="perfil-modal-email">E-mail (não editável)</label>
+                    <input
+                        type="email"
+                        id="perfil-modal-email"
+                        class="campo-controle"
+                        disabled
+                    >
+                </div>
+
+                <div class="modal-acoes">
+                    <button type="button" class="btn btn-secundario" id="btn-cancelar-editar-nome">Cancelar</button>
+                    <button type="submit" class="btn btn-primario" id="btn-salvar-nome">Salvar nome</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Janela modal: Admin — Editar nome de usuário -->
+    <div class="modal-backdrop oculto" id="modal-admin-editar-usuario">
+        <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-admin-editar-titulo">
+            <div class="modal-cabecalho">
+                <h2 class="modal-titulo" id="modal-admin-editar-titulo">Editar usuário</h2>
+                <button type="button" class="btn-icone" id="btn-fechar-admin-editar" aria-label="Fechar janela">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="form-admin-editar-usuario" novalidate>
+                <div class="campo-grupo">
+                    <label class="campo-label" for="admin-editar-nome">Nome</label>
+                    <input
+                        type="text"
+                        id="admin-editar-nome"
+                        class="campo-controle"
+                        maxlength="100"
+                        required
+                    >
+                    <span class="campo-dica" id="admin-contador-nome">0 / 100 caracteres</span>
+                    <span class="campo-erro oculto" id="erro-admin-editar-nome"></span>
+                </div>
+
+                <div class="campo-grupo">
+                    <label class="campo-label" for="admin-editar-email">E-mail (não editável)</label>
+                    <input
+                        type="email"
+                        id="admin-editar-email"
+                        class="campo-controle"
+                        disabled
+                    >
+                </div>
+
+                <div class="modal-acoes">
+                    <button type="button" class="btn btn-secundario" id="btn-cancelar-admin-editar">Cancelar</button>
+                    <button type="submit" class="btn btn-primario" id="btn-salvar-admin-editar">Salvar alteração</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Janela modal: Admin — Alterar senha de usuário -->
+    <div class="modal-backdrop oculto" id="modal-admin-trocar-senha">
+        <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-admin-senha-titulo">
+            <div class="modal-cabecalho">
+                <h2 class="modal-titulo" id="modal-admin-senha-titulo">Alterar senha do usuário</h2>
+                <button type="button" class="btn-icone" id="btn-fechar-admin-senha" aria-label="Fechar janela">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <p class="modal-mensagem" id="admin-senha-subtitulo"></p>
+
+            <form id="form-admin-trocar-senha" novalidate>
+                <div class="campo-grupo">
+                    <label class="campo-label" for="admin-nova-senha">Nova senha</label>
+                    <div class="admin-senha-linha">
+                        <input
+                            type="password"
+                            id="admin-nova-senha"
+                            class="campo-controle"
+                            placeholder="Mín. 8 chars (minúscula, maiúscula e número)"
+                            maxlength="100"
+                            required
+                        >
+                        <button type="button" class="btn btn-secundario btn-pequeno" id="btn-admin-mostrar-senha">
+                            Ver
+                        </button>
+                    </div>
+                    <span class="campo-erro oculto" id="erro-admin-nova-senha"></span>
+                </div>
+
+                <div class="modal-acoes">
+                    <button type="button" class="btn btn-secundario" id="btn-cancelar-admin-senha">Cancelar</button>
+                    <button type="submit" class="btn btn-primario" id="btn-salvar-admin-senha">Alterar senha</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/tarefas.js"></script>
+    <script src="js/grupos.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/perfil.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

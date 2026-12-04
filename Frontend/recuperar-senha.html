@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha — Risco e Rabisco</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-pagina" data-pagina="recuperar-senha">
+    <header class="auth-topo">
+        <a href="index.html" class="auth-marca">
+            <span class="auth-marca-simbolo" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                    <path d="M8 12.5l2.5 2.5L16.5 9"></path>
+                </svg>
+            </span>
+            <span>Risco e Rabisco</span>
+        </a>
+
+        <a href="auth.html?modo=login" class="auth-voltar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Voltar para o login</span>
+        </a>
+    </header>
+
+    <main class="auth-principal">
+        <section class="auth-cartao" aria-label="Recuperação de senha">
+            <!-- Painel 1: Solicitar recuperação pelo e-mail -->
+            <div class="auth-painel" id="painel-solicitar-recuperacao">
+                <div class="estado-icone" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+
+                <div class="auth-cabecalho">
+                    <h1 class="auth-titulo">Esqueceu sua senha?</h1>
+                    <p class="auth-subtitulo">
+                        Informe o e-mail da sua conta. Enviaremos um link para você criar uma nova senha.
+                    </p>
+                </div>
+
+                <div class="auth-alerta oculto" id="recuperar-alerta" role="alert"></div>
+
+                <form id="form-recuperar-senha" novalidate>
+                    <div class="campo-grupo">
+                        <label class="campo-label" for="recuperar-email">E-mail cadastrado</label>
+                        <input
+                            type="email"
+                            id="recuperar-email"
+                            class="campo-controle"
+                            placeholder="voce@exemplo.com"
+                            maxlength="100"
+                            autocomplete="email"
+                            required
+                        >
+                        <span class="campo-erro oculto" id="erro-recuperar-email"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primario btn-largo" id="btn-recuperar-senha">
+                        Enviar link de recuperação
+                    </button>
+                </form>
+
+                <div class="auth-rodape-card">
+                    Lembrou da senha? <a href="auth.html?modo=login">Entrar agora</a>
+                </div>
+            </div>
+
+            <!-- Painel 2: Informar que o e-mail de recuperação foi enviado -->
+            <div class="auth-painel oculto" id="painel-recuperacao-enviada">
+                <div class="estado-icone" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+
+                <div class="auth-cabecalho">
+                    <h1 class="auth-titulo">Verifique seu e-mail</h1>
+                    <p class="auth-subtitulo">
+                        Se houver uma conta associada a <strong id="recuperar-email-destino"></strong>, enviaremos as instruções para redefinir a senha.
+                    </p>
+                </div>
+
+                <div class="estado-detalhe">
+                    Clique no link enviado no e-mail para escolher sua nova senha. Por segurança, o link expira em 15 minutos. Lembre-se de checar também a pasta de spam.
+                </div>
+
+                <div class="estado-acoes">
+                    <a href="redefinir-senha.html" class="btn btn-secundario btn-largo">
+                        Já tenho o código / Abrir redefinição
+                    </a>
+                    <a href="auth.html?modo=login" class="btn btn-primario btn-largo">
+                        Voltar para o login
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth-pages.js"></script>
+</body>
+</html>

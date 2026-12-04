@@ -1,0 +1,309 @@
+/* ==========================================================================
+   ESTILOS DAS PÁGINAS DE AUTENTICAÇÃO — RISCO E RABISCO
+   Usado por auth.html, confirmar-cadastro.html, recuperar-senha.html e redefinir-senha.html.
+   ========================================================================== */
+
+.auth-pagina {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
+}
+
+.auth-topo {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.auth-marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    color: var(--cor-texto);
+}
+
+.auth-marca-simbolo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-voltar {
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color var(--transicao);
+}
+
+.auth-voltar:hover {
+    color: var(--cor-texto);
+}
+
+.auth-principal {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px 48px;
+}
+
+.auth-cartao {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra-md);
+    padding: 32px;
+}
+
+/* Abas de alternância entre Login e Cadastro */
+.auth-abas {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-md);
+    padding: 4px;
+    margin-bottom: 24px;
+}
+
+.auth-aba {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    border: none;
+    padding: 9px 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
+    border-radius: var(--raio-sm);
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.auth-aba.ativa {
+    color: var(--cor-texto);
+}
+
+.auth-aba-indicador {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-sm);
+    box-shadow: var(--sombra-sm);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-abas[data-ativo="cadastro"] .auth-aba-indicador {
+    transform: translateX(100%);
+}
+
+/* Transição suave ao alternar entre formulários no mesmo espaço */
+.auth-painel {
+    animation: painelEntrar 0.28s ease forwards;
+}
+
+@keyframes painelEntrar {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-cabecalho {
+    margin-bottom: 22px;
+}
+
+.auth-titulo {
+    font-size: 1.45rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.auth-subtitulo {
+    font-size: 0.92rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* Campo de senha com botão mostrar/ocultar */
+.campo-senha-envoltura {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.campo-senha-envoltura .campo-controle {
+    padding-right: 44px;
+}
+
+.btn-mostrar-senha {
+    position: absolute;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--raio-sm);
+    border: none;
+    background: transparent;
+    color: var(--cor-texto-suave);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color var(--transicao), background-color var(--transicao);
+}
+
+.btn-mostrar-senha:hover {
+    color: var(--cor-texto);
+    background-color: var(--cor-superficie);
+}
+
+/* Lista de regras de senha com atualização em tempo real */
+.regras-senha {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+    margin-top: 6px;
+    padding: 10px 12px;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-sm);
+}
+
+.regra-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--cor-texto-suave);
+    transition: color var(--transicao);
+}
+
+.regra-ponto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid var(--cor-texto-suave);
+    flex-shrink: 0;
+    transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.regra-item.cumprida {
+    color: var(--cor-texto);
+    font-weight: 600;
+}
+
+.regra-item.cumprida .regra-ponto {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+}
+
+.auth-linha-auxiliar {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -6px;
+    margin-bottom: 18px;
+}
+
+.auth-link-discreto {
+    font-size: 0.85rem;
+    color: var(--cor-texto-secundario);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-link-discreto:hover {
+    color: var(--cor-texto);
+}
+
+/* Caixa de aviso / mensagem geral no formulário */
+.auth-alerta {
+    padding: 11px 14px;
+    border-radius: var(--raio-sm);
+    border: 1px solid var(--cor-borda);
+    border-left: 4px solid var(--cor-borda-forte);
+    background-color: var(--cor-superficie);
+    font-size: 0.88rem;
+    color: var(--cor-texto);
+    margin-bottom: 18px;
+}
+
+/* Tela de confirmação de e-mail enviado */
+.estado-icone {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.estado-detalhe {
+    padding: 12px 14px;
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-sm);
+    background-color: var(--cor-superficie);
+    font-size: 0.86rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 20px;
+}
+
+.estado-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-rodape-card {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cor-borda-suave);
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--cor-texto-secundario);
+}
+
+.auth-rodape-card a {
+    color: var(--cor-texto);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+    .auth-cartao {
+        padding: 24px 20px;
+    }
+
+    .regras-senha {
+        grid-template-columns: 1fr;
+    }
+}

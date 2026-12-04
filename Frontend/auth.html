@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar ou Criar Conta — Risco e Rabisco</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-pagina" data-pagina="auth">
+    <header class="auth-topo">
+        <a href="index.html" class="auth-marca">
+            <span class="auth-marca-simbolo" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                    <path d="M8 12.5l2.5 2.5L16.5 9"></path>
+                </svg>
+            </span>
+            <span>Risco e Rabisco</span>
+        </a>
+
+        <a href="index.html" class="auth-voltar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Voltar ao início</span>
+        </a>
+    </header>
+
+    <main class="auth-principal">
+        <section class="auth-cartao" aria-label="Área de autenticação">
+            <!-- Alternância entre Login e Cadastro -->
+            <div class="auth-abas" id="auth-abas" data-ativo="login" role="tablist">
+                <div class="auth-aba-indicador" aria-hidden="true"></div>
+                <button type="button" class="auth-aba ativa" id="aba-login" role="tab" aria-selected="true">
+                    Login
+                </button>
+                <button type="button" class="auth-aba" id="aba-cadastro" role="tab" aria-selected="false">
+                    Criar conta
+                </button>
+            </div>
+
+            <!-- Alerta de sessão encerrada ou erro geral -->
+            <div class="auth-alerta oculto" id="auth-alerta" role="alert"></div>
+
+            <!-- Painel de Login -->
+            <div class="auth-painel" id="painel-login">
+                <div class="auth-cabecalho">
+                    <h1 class="auth-titulo">Bem-vindo de volta</h1>
+                    <p class="auth-subtitulo">Acesse sua conta para gerenciar suas tarefas.</p>
+                </div>
+
+                <form id="form-login" novalidate>
+                    <div class="campo-grupo">
+                        <label class="campo-label" for="login-email">E-mail</label>
+                        <input
+                            type="email"
+                            id="login-email"
+                            class="campo-controle"
+                            placeholder="voce@exemplo.com"
+                            maxlength="100"
+                            autocomplete="email"
+                            required
+                        >
+                        <span class="campo-erro oculto" id="erro-login-email"></span>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label class="campo-label" for="login-senha">Senha</label>
+                        <div class="campo-senha-envoltura">
+                            <input
+                                type="password"
+                                id="login-senha"
+                                class="campo-controle"
+                                placeholder="Digite sua senha"
+                                maxlength="100"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button type="button" class="btn-mostrar-senha" data-alvo="login-senha" aria-label="Mostrar senha">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="campo-erro oculto" id="erro-login-senha"></span>
+                    </div>
+
+                    <div class="auth-linha-auxiliar">
+                        <a href="recuperar-senha.html" class="auth-link-discreto">Esqueci minha senha</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primario btn-largo" id="btn-login">
+                        Entrar
+                    </button>
+                </form>
+            </div>
+
+            <!-- Painel de Cadastro -->
+            <div class="auth-painel oculto" id="painel-cadastro">
+                <div class="auth-cabecalho">
+                    <h1 class="auth-titulo">Criar sua conta</h1>
+                    <p class="auth-subtitulo">Preencha seus dados para começar no Risco e Rabisco.</p>
+                </div>
+
+                <form id="form-cadastro" novalidate>
+                    <div class="campo-grupo">
+                        <label class="campo-label" for="cadastro-nome">Nome completo</label>
+                        <input
+                            type="text"
+                            id="cadastro-nome"
+                            class="campo-controle"
+                            placeholder="Como você gostaria de ser chamado"
+                            maxlength="100"
+                            autocomplete="name"
+                            required
+                        >
+                        <span class="campo-dica" id="contador-nome">0 / 100 caracteres</span>
+                        <span class="campo-erro oculto" id="erro-cadastro-nome"></span>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label class="campo-label" for="cadastro-email">E-mail</label>
+                        <input
+                            type="email"
+                            id="cadastro-email"
+                            class="campo-controle"
+                            placeholder="voce@exemplo.com"
+                            maxlength="100"
+                            autocomplete="email"
+                            required
+                        >
+                        <span class="campo-erro oculto" id="erro-cadastro-email"></span>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label class="campo-label" for="cadastro-senha">Senha</label>
+                        <div class="campo-senha-envoltura">
+                            <input
+                                type="password"
+                                id="cadastro-senha"
+                                class="campo-controle"
+                                placeholder="Crie uma senha segura"
+                                maxlength="100"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button type="button" class="btn-mostrar-senha" data-alvo="cadastro-senha" aria-label="Mostrar senha">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <ul class="regras-senha" aria-label="Requisitos da senha">
+                            <li class="regra-item" id="regra-tamanho">
+                                <span class="regra-ponto" aria-hidden="true"></span>
+                                <span>Mínimo 8 caracteres</span>
+                            </li>
+                            <li class="regra-item" id="regra-minuscula">
+                                <span class="regra-ponto" aria-hidden="true"></span>
+                                <span>Letra minúscula</span>
+                            </li>
+                            <li class="regra-item" id="regra-maiuscula">
+                                <span class="regra-ponto" aria-hidden="true"></span>
+                                <span>Letra maiúscula</span>
+                            </li>
+                            <li class="regra-item" id="regra-numero">
+                                <span class="regra-ponto" aria-hidden="true"></span>
+                                <span>Pelo menos 1 número</span>
+                            </li>
+                        </ul>
+
+                        <span class="campo-erro oculto" id="erro-cadastro-senha"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primario btn-largo" id="btn-cadastro">
+                        Criar conta
+                    </button>
+                </form>
+            </div>
+
+            <!-- Painel exibido após iniciar o cadastro -->
+            <div class="auth-painel oculto" id="painel-email-enviado">
+                <div class="estado-icone" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+
+                <div class="auth-cabecalho">
+                    <h1 class="auth-titulo">Confirme seu e-mail</h1>
+                    <p class="auth-subtitulo">
+                        Enviamos um código de confirmação para <strong id="email-confirmacao-destino"></strong>.
+                    </p>
+                </div>
+
+                <div class="estado-detalhe">
+                    Abra sua caixa de entrada (ou pasta de spam), copie o código enviado e clique abaixo para finalizar o cadastro. O código é válido por 15 minutos.
+                </div>
+
+                <div class="estado-acoes">
+                    <a href="confirmar-cadastro.html" class="btn btn-primario btn-largo">
+                        Informar código e finalizar cadastro
+                    </a>
+                    <button type="button" class="btn btn-secundario btn-largo" id="btn-voltar-login">
+                        Voltar para o login
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-pages.js"></script>
+</body>
+</html>
